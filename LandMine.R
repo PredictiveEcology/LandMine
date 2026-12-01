@@ -7,14 +7,14 @@ defineModule(sim, list(
     person(c("Alex", "M."), "Chubaty", email = "achubaty@for-cast.ca", role = c("ctb", "cre"))
   ),
   childModules = character(0),
-  version = list(LandMine = numeric_version("1.1.0.9004")),
+  version = list(LandMine = numeric_version("1.1.0.9005")),
   timeframe = as.POSIXlt(c(NA, NA)),
   timeunit = "year",
   citation = list("citation.bib"),
   documentation = list("README.md", "LandMine.Rmd"),
   reqdPkgs = list(
     "assertthat", "cli", "cowplot", "data.table", "fasterize", "fpCompare", "ggplot2",
-    "RColorBrewer", "sf", "stats", "terra", "tidyterra", "VGAM", "withr (>= 2.5.0)",
+    "ragg", "RColorBrewer", "sf", "stats", "terra", "tidyterra", "VGAM", "withr (>= 2.5.0)",
     "DEoptim", "dplyr", "fs", "igraph", "purrr", ## LandMine.Rmd
     "PredictiveEcology/LandR@development (>= 1.1.0.9003)",
     "PredictiveEcology/LandWebUtils@development (>= 1.0.3.9052)", ## landmine_start_cells(), masked first step
@@ -478,11 +478,11 @@ plotFn <- compiler::cmpfun(function(sim) {
 
     if ("png" %in% P(sim)$.plots) {
       f_gg_fri <- file.path(figurePath(sim), "LandMine_fireReturnInterval.png")
-      ggsave(f_gg_fri, gg_fri)
+      ggsave(f_gg_fri, gg_fri, device = ragg::agg_png)
       sim <- registerOutputs(f_gg_fri)
 
       f_gg_flm <- file.path(figurePath(sim), "LandMine_flammableMap.png")
-      ggsave(f_gg_flm, gg_flm)
+      ggsave(f_gg_flm, gg_flm, device = ragg::agg_png)
       sim <- registerOutputs(f_gg_flm)
     }
 
@@ -506,7 +506,7 @@ plotFn <- compiler::cmpfun(function(sim) {
 
     if ("png" %in% P(sim)$.plots) {
       f_gg_cbc <- file.path(figurePath(sim), sprintf("LandMine_cumulative_burn_map_%04d.png", time(sim)))
-      ggsave(f_gg_cbc, gg_cbc)
+      ggsave(f_gg_cbc, gg_cbc, device = ragg::agg_png)
       sim <- registerOutputs(f_gg_cbc)
     }
 
@@ -976,7 +976,7 @@ Burn <- compiler::cmpfun(function(sim, verbose = getOption("LandR.verbose", TRUE
 
   if (time(sim) == end(sim)) {
     fgg_areaBurnedOverTime <- file.path(figurePath(sim), "LandMine_areaBurnedOverTime.png")
-    ggsave(fgg_areaBurnedOverTime, mod$gg_areaBurnedOverTime)
+    ggsave(fgg_areaBurnedOverTime, mod$gg_areaBurnedOverTime, device = ragg::agg_png)
     sim <- registerOutputs(fgg_areaBurnedOverTime)
   }
 
@@ -1040,13 +1040,13 @@ SummarizeFRIsingle <- function(sim) {
     fggFriZones <- file.path(figurePath(sim), "LandMine_FRI_zones_diagnostic.png")
     ggsave(fggFriZones, LandWebUtils::landmine_plot_fri_zones(
       lthfc, sim$friDiagnostics, studyAreaName
-    ), height = 7, width = 12)
+    ), height = 7, width = 12, device = ragg::agg_png)
     sim <- registerOutputs(fggFriZones)
 
     fggFriDrivers <- file.path(figurePath(sim), "LandMine_FRI_drivers.png")
     ggsave(fggFriDrivers, LandWebUtils::landmine_plot_fri_drivers(
       sim$friDiagnostics, studyAreaName
-    ), height = 5, width = 12)
+    ), height = 5, width = 12, device = ragg::agg_png)
     sim <- registerOutputs(fggFriDrivers)
   }
 
@@ -1061,7 +1061,7 @@ SummarizeFRIsingle <- function(sim) {
     fggFriPolys <- file.path(figurePath(sim), "LandMine_LTHFC_map.png")
 
     ## NOTE: this is a rasterVis::levelplot (not ggplot)
-    png(fggFriPolys, height = 1000, width = 1000)
+    ragg::agg_png(fggFriPolys, height = 1000, width = 1000)
     print(ggFriPolys)
     dev.off()
 
@@ -1073,7 +1073,7 @@ SummarizeFRIsingle <- function(sim) {
 
   if ("png" %in% P(sim)$.plots) {
     fggFriExpVsSim <- file.path(figurePath(sim), "LandMine_FRI_exp_vs_sim.png")
-    ggsave(fggFriExpVsSim, ggFriExpVsSim, height = 10, width = 10) ## NOTE: keep square aspect ratio
+    ggsave(fggFriExpVsSim, ggFriExpVsSim, height = 10, width = 10, device = ragg::agg_png) ## NOTE: keep square aspect ratio
     sim <- registerOutputs(fggFriExpVsSim)
   }
 
@@ -1160,13 +1160,13 @@ SummarizeFRImulti <- function(sim) {
     fggFriZones <- file.path(figurePath(sim), "LandMine_FRI_zones_diagnostic_multi.png")
     ggsave(fggFriZones, LandWebUtils::landmine_plot_fri_zones(
       lthfc, sim$friDiagnostics, studyAreaName
-    ), height = 7, width = 12)
+    ), height = 7, width = 12, device = ragg::agg_png)
     sim <- registerOutputs(fggFriZones)
 
     fggFriDrivers <- file.path(figurePath(sim), "LandMine_FRI_drivers_multi.png")
     ggsave(fggFriDrivers, LandWebUtils::landmine_plot_fri_drivers(
       sim$friDiagnostics, studyAreaName
-    ), height = 5, width = 12)
+    ), height = 5, width = 12, device = ragg::agg_png)
     sim <- registerOutputs(fggFriDrivers)
   }
 
@@ -1179,7 +1179,7 @@ SummarizeFRImulti <- function(sim) {
 
   if ("png" %in% P(sim)$.plots) {
     fggFriPolys <- file.path(figurePath(sim), "LandMine_LTHFC_map.png")
-    png(fggFriPolys, height = 1000, width = 1000)
+    ragg::agg_png(fggFriPolys, height = 1000, width = 1000)
     print(ggFriPolys)
     dev.off()
     sim <- registerOutputs(fggFriPolys)
@@ -1191,7 +1191,7 @@ SummarizeFRImulti <- function(sim) {
 
   if ("png" %in% P(sim)$.plots) {
     fggFriExpVsSim <- file.path(figurePath(sim), "LandMine_FRI_exp_vs_sim.png")
-    ggsave(fggFriExpVsSim, ggFriExpVsSim, height = 10, width = 10) ## NOTE: keep square aspect ratio
+    ggsave(fggFriExpVsSim, ggFriExpVsSim, height = 10, width = 10, device = ragg::agg_png) ## NOTE: keep square aspect ratio
     sim <- registerOutputs(fggFriExpVsSim)
   }
 
