@@ -1,6 +1,6 @@
 ---
 title: "LandMine Manual"
-subtitle: "v.1.1.0.9004"
+subtitle: "v.1.1.0.9005"
 date: "18 May 2018; updated 29 Oct 2025"
 output:
   bookdown::html_document2:
@@ -793,13 +793,14 @@ SpaDES.core::packages(modules = "LandMine", paths = "..")[[1]]
 ## [15] "PredictiveEcology/pemisc@development"                      
 ## [16] "PredictiveEcology/SpaDES.tools@development (>= 2.1.2.9000)"
 ## [17] "purrr"                                                     
-## [18] "RColorBrewer"                                              
-## [19] "sf"                                                        
-## [20] "stats"                                                     
-## [21] "terra"                                                     
-## [22] "tidyterra"                                                 
-## [23] "VGAM"                                                      
-## [24] "withr (>= 2.5.0)"
+## [18] "ragg"                                                      
+## [19] "RColorBrewer"                                              
+## [20] "sf"                                                        
+## [21] "stats"                                                     
+## [22] "terra"                                                     
+## [23] "tidyterra"                                                 
+## [24] "VGAM"                                                      
+## [25] "withr (>= 2.5.0)"
 ```
 
 ### Module usage
