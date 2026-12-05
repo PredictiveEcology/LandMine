@@ -81,8 +81,8 @@ Table: (\#tab:species-table)LandMine fuel type of each LandWeb reporting group, 
 
 Table \@ref(tab:moduleInputs-LandMine) shows the full list of module inputs.
 
-<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<caption>(\#tab:moduleInputs-LandMine)(\#tab:moduleInputs-LandMine)List of (ref:LandMine) input objects and their description.</caption>
+<table class="table" style="margin-left: auto; margin-right: auto;">
+<caption>(\#tab:moduleInputs-LandMine)List of (ref:LandMine) input objects and their description.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> objectName </th>
@@ -169,8 +169,8 @@ Table \@ref(tab:moduleInputs-LandMine) shows the full list of module inputs.
 
 Summary of user-visible parameters (Table \@ref(tab:moduleParams-LandMine)).
 
-<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<caption>(\#tab:moduleParams-LandMine)(\#tab:moduleParams-LandMine)List of (ref:LandMine) parameters and their description.</caption>
+<table class="table" style="margin-left: auto; margin-right: auto;">
+<caption>(\#tab:moduleParams-LandMine)List of (ref:LandMine) parameters and their description.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> paramName </th>
@@ -424,8 +424,8 @@ Summary of user-visible parameters (Table \@ref(tab:moduleParams-LandMine)).
 
 Description of the module outputs (Table \@ref(tab:moduleOutputs-LandMine)).
 
-<table class="table" style="width: auto !important; margin-left: auto; margin-right: auto;">
-<caption>(\#tab:moduleOutputs-LandMine)(\#tab:moduleOutputs-LandMine)List of (ref:LandMine) outputs and their description.</caption>
+<table class="table" style="margin-left: auto; margin-right: auto;">
+<caption>(\#tab:moduleOutputs-LandMine)List of (ref:LandMine) outputs and their description.</caption>
  <thead>
   <tr>
    <th style="text-align:left;"> objectName </th>
