@@ -32,29 +32,10 @@ if (!file.exists("citations/ecology-letters.csl")) {
   download.file("https://www.zotero.org/styles/ecology-letters", destfile = "citations/ecology-letters.csl")
 }
 
-options(repos = c(CRAN = "https://cloud.r-project.org"))
-
-## packages
-if (!"pak" %in% rownames(installed.packages())) {
-  install.packages("pak")
-}
-
-if (!require("dplyr", quietly = TRUE)) {
-  pak::pkg_install("dplyr")
-}
-
-if (!"SpaDES.core" %in% rownames(installed.packages())) {
-  pak::pkg_install( "PredictiveEcology/SpaDES.core@development")
-}
-
-if (!"SpaDES.project" %in% rownames(installed.packages())) {
-  pak::pkg_install( "PredictiveEcology/SpaDES.project@development")
-}
-
-if (!"LandWebUtils" %in% rownames(installed.packages())) {
-  pak::pkg_install("PredictiveEcology/LandWebUtils@development")
-}
-
+## packages: loaded, never installed here. Installing while knitting replaced packages under the
+## session that was knitting (e.g. a newer Require than the one already loaded) and broke the
+## build of any book that includes this chapter; the module's reqdPkgs and the render workflow
+## install what it needs.
 Require::Require(
   packages = c(
     "dplyr", "DEoptim", "ggplot2", "igraph", "kableExtra",
@@ -64,7 +45,7 @@ Require::Require(
   update = FALSE
 )
 
-if (interactive()) {
+if (interactive() && requireNamespace("SpaDES.project", quietly = TRUE)) {
   workingDir <- SpaDES.project::findProjectPath() ## e.g., ~/GitHub/LandWeb
   moduleDir <- file.path(workingDir, "modules") |> fs::path_norm()
 } else {
